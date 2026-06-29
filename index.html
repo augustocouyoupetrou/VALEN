@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>❤️ ¿Me amás? ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+height:100vh;
+
+overflow:hidden;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:
+linear-gradient(180deg,#07101d 0%,#11264c 50%,#223d71 100%);
+
+}
+
+/*==========================
+LUNAS
+==========================*/
+
+.moon{
+
+position:fixed;
+
+border-radius:50%;
+
+background:#FFF7D8;
+
+box-shadow:
+
+0 0 25px #FFF7D8,
+
+0 0 60px rgba(255,245,180,.45);
+
+}
+
+.moon.big{
+
+width:180px;
+height:180px;
+
+right:80px;
+top:60px;
+
+}
+
+.moon.medium{
+
+width:90px;
+height:90px;
+
+left:90px;
+top:120px;
+
+opacity:.85;
+
+}
+
+.moon.small{
+
+width:60px;
+height:60px;
+
+left:18%;
+bottom:90px;
+
+opacity:.75;
+
+}
+
+/*==========================
+ESTRELLAS
+==========================*/
+
+.star{
+
+position:fixed;
+
+border-radius:50%;
+
+background:white;
+
+animation:blink 2.5s infinite alternate;
+
+}
+
+@keyframes blink{
+
+from{
+
+opacity:.25;
+
+}
+
+to{
+
+opacity:1;
+
+}
+
+}
+
+/*==========================
+CORAZONES
+==========================*/
+
+.heart{
+
+position:fixed;
+
+color:#ff84ba;
+
+opacity:.28;
+
+animation:float 15s linear infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes float{
+
+from{
+
+transform:translateY(110vh);
+
+}
+
+to{
+
+transform:translateY(-15vh);
+
+}
+
+}
+
+/*==========================
+TARJETA
+==========================*/
+
+.card{
+
+position:relative;
+
+z-index:5;
+
+width:min(560px,92vw);
+
+padding:45px;
+
+border-radius:30px;
+
+background:rgba(255,255,255,.10);
+
+backdrop-filter:blur(16px);
+
+border:1px solid rgba(255,255,255,.18);
+
+text-align:center;
+
+color:white;
+
+box-shadow:
+
+0 15px 45px rgba(0,0,0,.35);
+
+}
+
+.card h1{
+
+font-size:38px;
+
+margin-bottom:10px;
+
+}
+
+.card p{
+
+font-size:21px;
+
+font-weight:300;
+
+margin-bottom:35px;
+
+}
+
+/*==========================
+BOTONES
+==========================*/
+
+.actions{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:30px;
+
+}
+
+button{
+
+padding:15px 34px;
+
+border:none;
+
+border-radius:999px;
+
+font-size:18px;
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+#yes{
+
+background:#ff5d98;
+
+color:white;
+
+box-shadow:
+
+0 10px 25px rgba(255,93,152,.45);
+
+}
+
+#yes:hover{
+
+transform:scale(1.08);
+
+}
+
+#no{
+
+position:fixed;
+
+background:white;
+
+color:#ff5d98;
+
+border:2px solid #ff5d98;
+
+z-index:10;
+
+transition:none;
+
+}
+
+/*==========================
+MENSAJE FINAL
+==========================*/
+
+.fade{
+
+animation:fade .8s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:scale(.8);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+.galeria{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    margin-top:35px;
+    flex-wrap:wrap;
+}
+
+.foto{
+    width:180px;
+    height:240px;
+
+    object-fit:cover;
+
+    border:8px solid white;
+    border-bottom:35px solid white;
+
+    border-radius:8px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.35);
+
+    transition:.35s;
+}
+
+.foto:nth-child(1){
+    transform:rotate(-6deg);
+}
+
+.foto:nth-child(2){
+    transform:rotate(6deg);
+}
+
+.foto:hover{
+    transform:rotate(0deg) scale(1.05);
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="moon big"></div>
+
+<div class="moon medium"></div>
+
+<div class="moon small"></div>
+
+<div class="card" id="card">
+
+<h1>
+
+❤️ Te amo gordi, ¿y vos? ❤️
+
+</h1>
+
+<p>
+
+¿Me amás?
+
+</p>
+
+<div class="actions">
+
+<button id="yes">
+
+Sí 💖
+
+</button>
+
+</div>
+
+</div>
+
+<button id="no">
+
+No 🤨
+
+</button>
+
+<script>
+
+// ==============================
+// ESTRELLAS
+// ==============================
+
+for(let i=0;i<140;i++){
+
+    const star=document.createElement("div");
+
+    star.className="star";
+
+    const size=Math.random()*2+1;
+
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+
+    star.style.animationDelay=(Math.random()*3)+"s";
+
+    document.body.appendChild(star);
+
+}
+
+// ==============================
+// CORAZONES
+// ==============================
+
+for(let i=0;i<22;i++){
+
+    const heart=document.createElement("div");
+
+    heart.className="heart";
+
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(16+Math.random()*18)+"px";
+
+    heart.style.animationDuration=(12+Math.random()*8)+"s";
+
+    heart.style.animationDelay=(Math.random()*10)+"s";
+
+    document.body.appendChild(heart);
+
+}
+
+// ==============================
+// BOTONES
+// ==============================
+
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+
+const frases=[
+
+"No 🤨",
+
+"¿Segura? 🥺",
+
+"Pensalo biennnn ❤️",
+
+"BASTA 😅",
+
+"EU NO SEAS MALA",
+
+"¿Segurisima? 😭",
+
+"GORDIIIIIIIIII 😂",
+
+"NA BUE SOS RE MALA 😌",
+
+"BASTA PONE QUE SI😆",
+
+"BUENO CHAU❤️"
+
+];
+
+let intento=0;
+
+let yesScale=1;
+let noScale=1;
+
+// ==============================
+// POSICIÓN INICIAL
+// ==============================
+
+window.onload=()=>{
+
+    const r=yes.getBoundingClientRect();
+
+    no.style.left=(r.right+25)+"px";
+
+    no.style.top=r.top+"px";
+
+};
+
+// ==============================
+// FUNCIÓN TELETRANSPORTE
+// ==============================
+
+function teletransportar(){
+
+    intento++;
+
+    if(intento<frases.length){
+
+        no.innerHTML=frases[intento];
+
+    }
+
+    // Crece el botón SI
+
+    yesScale+=0.08;
+
+    yes.style.transform=`scale(${yesScale})`;
+
+    // Se achica el NO
+
+    noScale=Math.max(.35,noScale-.05);
+
+    no.style.transform=`scale(${noScale})`;
+
+    // Después de muchos intentos desaparece
+
+    if(intento>=10){
+
+        no.innerHTML="TOY TISTEE MALA🥺🥺🥺";
+
+    }
+
+    if(intento>=11){
+
+        no.style.display="none";
+
+        yes.style.transform="scale(2)";
+
+        yes.style.width="90%";
+
+        return;
+
+    }
+
+    const margen=15;
+
+    const ancho=no.offsetWidth*noScale;
+
+    const alto=no.offsetHeight*noScale;
+
+    const x=Math.random()*(window.innerWidth-ancho-margen*2)+margen;
+
+    const y=Math.random()*(window.innerHeight-alto-margen*2)+margen;
+
+    no.style.left=x+"px";
+
+    no.style.top=y+"px";
+
+}
+
+// ==============================
+// DETECTAR CERCANÍA DEL MOUSE
+// ==============================
+
+document.addEventListener("mousemove",(e)=>{
+
+    if(no.style.display==="none") return;
+
+    const r=no.getBoundingClientRect();
+
+    const cx=r.left+r.width/2;
+
+    const cy=r.top+r.height/2;
+
+    const distancia=Math.hypot(
+
+        e.clientX-cx,
+
+        e.clientY-cy
+
+    );
+
+    if(distancia<120){
+
+        teletransportar();
+
+    }
+
+});
+
+// También si hace click encima
+
+no.addEventListener("click",teletransportar);
+
+// =====================================
+// BOTÓN SÍ ❤️
+// =====================================
+
+yes.addEventListener("click", () => {
+
+no.style.display = "none";
+
+document.getElementById("card").innerHTML = `
+
+    <h1 class="fade">
+        ❤️ JEJEJEJEJEJJ HERMOSA ❤️
+    </h1>
+
+    <p class="fade" style="margin-top:25px;line-height:1.8;">
+
+        TE AMOOOOOOOOO MUCHO
+
+        <br><br>
+
+        SOS EL AMOR DE MI VIDA
+
+        <br><br>
+
+        ESPERO QUE TE HAYA GUSTADO JEJEJE ❤️
+
+    </p>
+
+    <div class="fade" style="font-size:70px;margin-top:25px;">
+
+        ❤️🥰❤️
+
+    </div>
+
+    <div class="galeria fade">
+
+    <img src="foto1.jpg" class="foto">
+
+    <img src="foto2.jpg" class="foto">
+
+</div>
+
+`;
+
+lluviaCorazones();
+
+});
+
+
+// =====================================
+// LLUVIA DE CORAZONES
+// =====================================
+
+function lluviaCorazones(){
+
+for(let i=0;i<220;i++){
+
+    const c=document.createElement("div");
+
+    c.innerHTML=Math.random()>0.5?"💖":"❤";
+
+    c.style.position="fixed";
+
+    c.style.left=Math.random()*100+"vw";
+
+    c.style.top="-40px";
+
+    c.style.fontSize=(18+Math.random()*20)+"px";
+
+    c.style.transition=(4+Math.random()*2)+"s linear";
+
+    c.style.pointerEvents="none";
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>{
+
+        c.style.top="110vh";
+
+        c.style.transform=`rotate(${Math.random()*720}deg)`;
+
+    },30);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
